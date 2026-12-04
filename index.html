@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
+  <title>寄生蟲學複習與跑台測驗系統</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Sticky Blue Header -->
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="topbar-row">
+          <div class="brand">
+            <span class="brand-icon" aria-hidden="true">🔬</span>
+            <div>
+              <h1 class="brand-title">寄生蟲學複習與模擬測驗</h1>
+              <p class="brand-sub">單一標本專注複習・手機 / 平板 / 筆電響應式介面</p>
+            </div>
+          </div>
+
+          <nav class="main-nav" aria-label="功能切換">
+            <button class="nav-btn active" data-view="review">📖 複習</button>
+            <button class="nav-btn" data-view="flashcard">🗂️ 閃卡</button>
+            <button class="nav-btn" data-view="exam">⏱️ 測驗</button>
+            <button class="nav-btn" data-view="mistakes">
+              📊 錯題 <span class="badge-pill" id="nav-mistake-count">0</span>
+            </button>
+          </nav>
+
+          <div class="topbar-tools">
+            <button type="button" class="icon-pill-btn" id="btn-export-data" title="匯出筆記與紀錄備份">匯出備份</button>
+            <label class="icon-pill-btn" title="匯入備份 JSON">
+              匯入
+              <input type="file" id="input-import-data" accept=".json" hidden />
+            </label>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="main-content">
+      <!-- ==================== VIEW 1: SINGLE-SPECIMEN REVIEW ==================== -->
+      <section id="view-review" class="view active">
+        <div class="cat-scroll-bar" id="review-category-tabs" role="tablist"></div>
+
+        <div class="review-toolbar">
+          <div class="search-row">
+            <input
+              type="search"
+              id="review-search"
+              placeholder="搜尋英文學名、中文名稱、階段、特徵或個人筆記..."
+              autocomplete="off"
+            />
+            <button type="button" class="counter-jump-btn" id="btn-open-jump" title="點擊展開目錄快速跳轉">
+              <span id="review-counter">1 / 157</span> ▾
+            </button>
+          </div>
+
+          <div class="chip-filter-row">
+            <button type="button" class="toggle-chip" id="filter-unfamiliar">
+              ⭐ 只看標記不熟 (<span id="unfamiliar-count">0</span>)
+            </button>
+            <button type="button" class="toggle-chip" id="filter-wrong">
+              ❌ 只看曾答錯 (<span id="wrong-species-count">0</span>)
+            </button>
+            <button type="button" class="toggle-chip" id="filter-has-notes">
+              📝 只看有筆記
+            </button>
+          </div>
+        </div>
+
+        <!-- Single Specimen Display -->
+        <div id="review-single-stage"></div>
+
+        <div class="empty-state hidden" id="review-empty">
+          <p>找不到符合條件的標本，請清除篩選或搜尋條件。</p>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-reset-review-filters">重設篩選</button>
+        </div>
+
+        <!-- Bottom Navigation -->
+        <div class="bottom-nav-bar" id="review-bottom-nav">
+          <button type="button" class="btn btn-secondary" id="btn-rev-prev">‹ 上一種</button>
+          <button type="button" class="btn btn-amber-outline" id="btn-rev-star">⭐ 標記不熟</button>
+          <button type="button" class="btn btn-primary" id="btn-rev-next">下一種 ›</button>
+        </div>
+      </section>
+
+      <!-- ==================== VIEW 2: FLASHCARD ==================== -->
+      <section id="view-flashcard" class="view">
+        <div class="panel-card compact-panel">
+          <div class="fc-controls-grid">
+            <select id="fc-category" aria-label="閃卡分類"></select>
+            <select id="fc-scope" aria-label="閃卡範圍">
+              <option value="all">全部標本</option>
+              <option value="unfamiliar">只看「不熟標記」⭐</option>
+              <option value="wrong">只看「歷史錯題」❌</option>
+            </select>
+            <select id="fc-mode" aria-label="出卡方式">
+              <option value="species">每種抽 1 張圖</option>
+              <option value="all-photos">所有照片逐張</option>
+            </select>
+            <button type="button" class="btn btn-primary btn-sm" id="fc-restart">🔄 重新洗牌</button>
+          </div>
+          <div class="fc-check-row">
+            <label><input type="checkbox" id="fc-shuffle" checked /> 隨機打亂順序</label>
+            <label><input type="checkbox" id="fc-show-stage-hint" /> 正面顯示時期提示</label>
+            <span class="fc-hotkey-tip">快捷鍵：Space 翻面 · ←/→ 換張</span>
+          </div>
+        </div>
+
+        <div id="fc-stage-area" class="fc-stage-area">
+          <div class="fc-progress-row">
+            <span id="fc-counter">1 / 157</span>
+            <div class="progress-track"><div class="progress-fill" id="fc-progress-fill"></div></div>
+          </div>
+
+          <div class="flashcard-wrapper">
+            <div class="flashcard" id="flashcard" tabindex="0" role="button" aria-label="點擊翻面">
+              <!-- FRONT: Image ONLY -->
+              <div class="fc-face fc-front">
+                <div class="fc-front-img-wrap">
+                  <img id="fc-front-img" src="" alt="閃卡正面圖片" />
+                  <button type="button" class="img-cycle-btn left hidden" id="fc-img-prev" aria-label="上一張圖">‹</button>
+                  <button type="button" class="img-cycle-btn right hidden" id="fc-img-next" aria-label="下一張圖">›</button>
+                  <span class="img-num-pill hidden" id="fc-img-num"></span>
+                </div>
+                <div class="fc-front-footer">
+                  <span id="fc-front-hint" class="fc-stage-pill hidden"></span>
+                  <span>👆 點擊卡片（或按空白鍵）翻面查看學名、大小與特徵</span>
+                </div>
+              </div>
+
+              <!-- BACK: Full Details -->
+              <div class="fc-face fc-back">
+                <div class="fc-back-top">
+                  <div>
+                    <div class="badge-row">
+                      <span class="cat-badge" id="fc-back-cat"></span>
+                      <span class="stage-badge" id="fc-back-stage"></span>
+                    </div>
+                    <h2 class="sci-name" id="fc-back-sci"></h2>
+                    <p class="chi-name" id="fc-back-chi"></p>
+                  </div>
+                  <button type="button" class="star-btn" id="fc-back-star">⭐ 不熟</button>
+                </div>
+
+                <div class="fc-back-scroll">
+                  <div class="info-block size-block">
+                    <h4>📏 蟲體大小</h4>
+                    <p id="fc-back-size"></p>
+                  </div>
+                  <div class="info-block">
+                    <h4>🔬 特徵與鑑別重點</h4>
+                    <p id="fc-back-features" class="multiline"></p>
+                  </div>
+                  <div class="info-block note-block">
+                    <h4>📝 個人筆記（自動儲存）</h4>
+                    <textarea id="fc-back-note" rows="3" placeholder="在此新增你的筆記..."></textarea>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="bottom-nav-bar fc-bottom-bar">
+            <button type="button" class="btn btn-secondary" id="fc-prev">‹ 上一張</button>
+            <button type="button" class="btn btn-amber-outline" id="fc-toggle-unfamiliar-btn">⭐ 不熟</button>
+            <button type="button" class="btn btn-primary" id="fc-flip-btn">🔄 翻面</button>
+            <button type="button" class="btn btn-secondary" id="fc-next">下一張 ›</button>
+          </div>
+        </div>
+
+        <div class="empty-state hidden" id="fc-empty">
+          <p>目前篩選條件內沒有閃卡！請切換分類或放寬條件。</p>
+        </div>
+      </section>
+
+      <!-- ==================== VIEW 3: EXAM ==================== -->
+      <section id="view-exam" class="view">
+        <!-- Setup -->
+        <div id="exam-setup" class="panel-card">
+          <h2 class="section-title">模擬測驗設定（看圖考英文學名）</h2>
+          <p class="section-sub">每次開考順序皆隨機打亂，並記錄每次答錯的項目與總數。</p>
+
+          <div class="exam-setup-grid">
+            <div class="setup-col">
+              <div class="setup-block">
+                <h3>1. 計時模式</h3>
+                <div class="mode-stack">
+                  <label class="mode-radio-card">
+                    <input type="radio" name="exam-mode" value="untimed" checked />
+                    <div>
+                      <strong>🧘 不計時練習模式</strong>
+                      <span>從容觀察特徵，不限時間作答</span>
+                    </div>
+                  </label>
+                  <label class="mode-radio-card">
+                    <input type="radio" name="exam-mode" value="timed20" />
+                    <div>
+                      <strong>⏱️ 計時 20 秒正式考試模式</strong>
+                      <span>模擬實驗跑台考！每題 20 秒，超時自動計錯</span>
+                    </div>
+                  </label>
+                </div>
+              </div>
+
+              <div class="setup-block">
+                <h3>2. 作答方式（考英文學名）</h3>
+                <div class="mode-stack">
+                  <label class="mode-radio-card">
+                    <input type="radio" name="answer-type" value="mc" checked />
+                    <div>
+                      <strong>🔘 四選一英文學名</strong>
+                      <span>點選正確學名（筆電支援鍵盤 1–4）</span>
+                    </div>
+                  </label>
+                  <label class="mode-radio-card">
+                    <input type="radio" name="answer-type" value="typing" />
+                    <div>
+                      <strong>⌨️ 手寫輸入英文學名</strong>
+                      <span>無提示拼寫（不分大小寫，支援簡寫與別名）</span>
+                    </div>
+                  </label>
+                </div>
+              </div>
+
+              <div class="setup-block inline-2col">
+                <div>
+                  <label for="exam-count">題數上限</label>
+                  <select id="exam-count">
+                    <option value="10">10 題</option>
+                    <option value="20" selected>20 題</option>
+                    <option value="30">30 題</option>
+                    <option value="50">50 題</option>
+                    <option value="all">全部已選題目</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="exam-photo-mode">圖片抽樣</label>
+                  <select id="exam-photo-mode">
+                    <option value="one-per-species">每題隨機 1 張圖</option>
+                    <option value="all-photos">所有照片納入題庫</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <div class="setup-col">
+              <div class="setup-block">
+                <h3>3. 選擇只測驗哪些分類／標本</h3>
+                <div class="preset-row">
+                  <button type="button" class="btn btn-sm btn-secondary" id="preset-all-cats">全選 157 項</button>
+                  <button type="button" class="btn btn-sm btn-secondary" id="preset-parasites">只選寄生蟲（原/吸/絛/線）</button>
+                  <button type="button" class="btn btn-sm btn-amber-outline" id="preset-unfamiliar">只考 ⭐ 不熟</button>
+                  <button type="button" class="btn btn-sm btn-secondary" id="preset-wrong">只考 ❌ 錯題</button>
+                </div>
+
+                <div class="cat-checklist" id="exam-cat-checklist"></div>
+
+                <details class="species-accordion" open>
+                  <summary>
+                    <span>細部勾選特定標本（已選 <b id="exam-selected-count">157</b> / 157）</span>
+                  </summary>
+                  <div class="accordion-body">
+                    <div class="picker-actions-row">
+                      <button type="button" class="link-btn" id="picker-select-all">全選目前分類</button>
+                      <button type="button" class="link-btn" id="picker-clear-all">全不選</button>
+                    </div>
+                    <div class="species-checklist" id="exam-species-checklist"></div>
+                  </div>
+                </details>
+              </div>
+            </div>
+          </div>
+
+          <div class="setup-start-row">
+            <button type="button" class="btn btn-primary btn-lg" id="btn-start-exam">
+              🚀 開始隨機測驗
+            </button>
+          </div>
+        </div>
+
+        <!-- Active Exam -->
+        <div id="exam-active" class="panel-card hidden">
+          <div class="exam-hud">
+            <div class="hud-top">
+              <span class="mode-badge" id="exam-mode-badge"></span>
+              <span class="q-counter" id="exam-q-counter">1 / 20</span>
+              <div class="hud-scores">
+                <span class="score-pill ok">✓ <b id="exam-live-ok">0</b></span>
+                <span class="score-pill err">✗ <b id="exam-live-err">0</b></span>
+                <button type="button" class="link-btn danger-text" id="btn-quit-exam">交卷</button>
+              </div>
+            </div>
+
+            <div id="exam-timer-wrap" class="timer-wrap">
+              <div class="timer-text-row">
+                <span>⏱️ 剩餘時間</span>
+                <strong id="exam-timer-sec">20 秒</strong>
+              </div>
+              <div class="timer-bar-track">
+                <div class="timer-bar-fill" id="exam-timer-bar"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="exam-active-grid">
+            <div class="exam-photo-box">
+              <img id="exam-q-img" src="" alt="考題圖片" />
+              <span class="tap-zoom-badge">🔍 點擊放大</span>
+            </div>
+
+            <div class="exam-answer-col">
+              <p class="exam-prompt-label">請辨識此標本的 <strong>英文學名</strong>：</p>
+
+              <div id="exam-mc-box" class="mc-options"></div>
+
+              <div id="exam-typing-box" class="typing-box hidden">
+                <input
+                  type="text"
+                  id="exam-typing-input"
+                  placeholder="輸入英文學名，如 Entamoeba histolytica"
+                  autocomplete="off"
+                  autocorrect="off"
+                  autocapitalize="off"
+                  spellcheck="false"
+                />
+                <button type="button" class="btn btn-primary btn-block" id="btn-submit-typing">送出答案</button>
+              </div>
+
+              <div id="exam-feedback" class="exam-feedback hidden">
+                <div class="feedback-banner" id="exam-feedback-banner"></div>
+                <div class="feedback-detail">
+                  <p class="fb-title"><strong class="sci-name" id="fb-sci"></strong> — <span id="fb-chi"></span></p>
+                  <p class="fb-meta" id="fb-stage"></p>
+                  <p class="fb-size" id="fb-size"></p>
+                  <p class="fb-note" id="fb-note"></p>
+                </div>
+                <div class="feedback-actions">
+                  <button type="button" class="btn btn-amber-outline btn-sm" id="fb-star-btn">⭐ 不熟標記</button>
+                  <button type="button" class="btn btn-primary" id="btn-next-question">下一題 ›</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Exam Summary -->
+        <div id="exam-summary" class="panel-card hidden">
+          <div class="summary-top">
+            <div class="summary-score-ring">
+              <span id="summary-percent">0%</span>
+              <small>正確率</small>
+            </div>
+            <div>
+              <h2 class="section-title">測驗結束總結</h2>
+              <p class="section-sub" id="summary-subtitle"></p>
+            </div>
+          </div>
+
+          <div class="summary-kpis">
+            <div class="kpi"><span class="kpi-val" id="sum-total">0</span><span class="kpi-lbl">總題數</span></div>
+            <div class="kpi ok"><span class="kpi-val" id="sum-correct">0</span><span class="kpi-lbl">答對</span></div>
+            <div class="kpi err"><span class="kpi-val" id="sum-wrong">0</span><span class="kpi-lbl">總共錯題</span></div>
+            <div class="kpi"><span class="kpi-val" id="sum-avg-time">-</span><span class="kpi-lbl">平均耗時</span></div>
+          </div>
+
+          <div class="summary-actions">
+            <button type="button" class="btn btn-primary" id="btn-retry-wrong-only">🔁 只重考本次錯題</button>
+            <button type="button" class="btn btn-amber-outline" id="btn-mark-all-wrong-unfamiliar">⭐ 本次錯題全部標記不熟</button>
+            <button type="button" class="btn btn-secondary" id="btn-retry-same">🔄 再測一次</button>
+            <button type="button" class="btn btn-ghost" id="btn-back-to-setup">⚙️ 修改設定</button>
+          </div>
+
+          <div class="summary-mistakes-block">
+            <h3 id="sum-mistakes-title">本次錯誤題目</h3>
+            <div id="sum-mistakes-list" class="mistakes-review-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== VIEW 4: MISTAKES & HISTORY ==================== -->
+      <section id="view-mistakes" class="view">
+        <div class="panel-card mistakes-top-card">
+          <div>
+            <h2 class="section-title">錯題累積統計與測驗紀錄</h2>
+            <p class="section-sub">自動追蹤每次測驗答錯項目，點選任意錯題可直接前往單張複習。</p>
+          </div>
+          <div class="mistakes-top-btns">
+            <button type="button" class="btn btn-primary" id="btn-quiz-all-wrong">🎯 針對所有錯題測驗</button>
+            <button type="button" class="btn btn-ghost danger-text" id="btn-clear-mistakes">清除錯題統計</button>
+          </div>
+        </div>
+
+        <div class="mistakes-grid">
+          <div class="panel-card">
+            <h3 class="block-heading">❌ 常錯標本排行</h3>
+            <div id="cumulative-mistakes-list" class="cumulative-list"></div>
+          </div>
+
+          <div class="panel-card">
+            <h3 class="block-heading">🕒 測驗歷史紀錄</h3>
+            <div id="exam-history-list" class="history-list"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Quick Jump Modal Sheet -->
+  <div id="jump-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <strong>快速跳轉標本清單</strong>
+        <button type="button" class="icon-close-btn" id="btn-close-jump">✕</button>
+      </div>
+      <div class="modal-list" id="jump-modal-list"></div>
+    </div>
+  </div>
+
+  <!-- Lightbox Image Zoom -->
+  <div id="lightbox" class="lightbox hidden" role="dialog" aria-modal="true">
+    <button type="button" class="lightbox-close" id="lightbox-close" aria-label="關閉放大">✕</button>
+    <div class="lightbox-content">
+      <img id="lightbox-img" src="" alt="放大圖片" />
+      <p id="lightbox-caption"></p>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
