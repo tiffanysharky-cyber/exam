@@ -7,7 +7,27 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <div class="app-shell">
+  <div id="auth-gate" class="auth-gate" role="dialog" aria-modal="true" aria-labelledby="auth-title">
+    <section class="auth-panel">
+      <span class="brand-icon auth-icon" aria-hidden="true">🔬</span>
+      <h1 id="auth-title">登入以同步複習紀錄</h1>
+      <p>使用同一個 Email 帳號，即可在不同裝置繼續複習。</p>
+      <form id="auth-form">
+        <label for="auth-email">Email</label>
+        <input id="auth-email" type="email" autocomplete="email" required />
+        <label for="auth-password">密碼</label>
+        <input id="auth-password" type="password" autocomplete="current-password" minlength="8" required />
+        <div class="auth-actions">
+          <button type="submit" class="btn btn-primary" id="auth-login">登入</button>
+          <button type="button" class="btn btn-secondary" id="auth-signup">建立帳號</button>
+        </div>
+        <button type="button" class="link-btn auth-reset" id="auth-reset">忘記密碼</button>
+        <p id="auth-message" class="auth-message" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+  </div>
+
+  <div class="app-shell hidden">
     <!-- Sticky Blue Header -->
     <header class="topbar">
       <div class="topbar-inner">
@@ -36,6 +56,10 @@
               <input type="file" id="input-import-data" accept=".json" hidden />
             </label>
           </div>
+        </div>
+        <div class="auth-sync-row">
+          <span id="auth-status" class="auth-status" role="status">雲端登入尚未設定</span>
+          <button type="button" class="icon-pill-btn hidden" id="auth-signout">登出</button>
         </div>
       </div>
     </header>
@@ -429,6 +453,8 @@
     </div>
   </div>
 
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js"></script>
   <script src="data.js"></script>
   <script src="app.js"></script>
 </body>

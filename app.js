@@ -12,6 +12,21 @@
     history: "parasite_157_history_v1",
     customPhotos: "parasite_157_custom_photos_v1",
   };
+  const USER_DATA_TABLE = "parasite_user_data";
+  const LEGACY_MIGRATION_KEY = "parasite_157_legacy_migration_v1";
+  const EMPTY_USER_DATA = {
+    notes: {},
+    unfamiliar: {},
+    mistakes: {},
+    history: [],
+    customPhotos: {},
+  };
+
+  let supabaseClient = null;
+  let activeUser = null;
+  let cloudSaveTimer = null;
+  let cloudSaveQueue = Promise.resolve();
+  let appInitialized = false;
 
   function loadJSON(key, fallback) {
     try {
@@ -24,10 +39,99 @@
 
   function saveJSON(key, val) {
     try {
-      localStorage.setItem(key, JSON.stringify(val));
+      const storageKey = activeUser ? `${key}::${activeUser.id}` : key;
+      localStorage.setItem(storageKey, JSON.stringify(val));
+      if (activeUser && supabaseClient) scheduleCloudSave();
     } catch (e) {
       alert("瀏覽器儲存空間不足：" + e.message);
     }
+  }
+
+  function getUserData() {
+    return {
+      notes: state.notes,
+      unfamiliar: state.unfamiliar,
+      mistakes: state.mistakes,
+      history: state.history,
+      customPhotos: state.customPhotos,
+    };
+  }
+
+  function applyUserData(data) {
+    const source = data && typeof data === "object" ? data : EMPTY_USER_DATA;
+    state.notes = source.notes && typeof source.notes === "object" ? source.notes : {};
+    state.unfamiliar = source.unfamiliar && typeof source.unfamiliar === "object" ? source.unfamiliar : {};
+    state.mistakes = source.mistakes && typeof source.mistakes === "object" ? source.mistakes : {};
+    state.history = Array.isArray(source.history) ? source.history : [];
+    state.customPhotos = source.customPhotos && typeof source.customPhotos === "object" ? source.customPhotos : {};
+  }
+
+  function getLegacyUserData() {
+    return {
+      notes: loadJSON(LS_KEYS.notes, {}),
+      unfamiliar: loadJSON(LS_KEYS.unfamiliar, {}),
+      mistakes: loadJSON(LS_KEYS.mistakes, {}),
+      history: loadJSON(LS_KEYS.history, []),
+      customPhotos: loadJSON(LS_KEYS.customPhotos, {}),
+    };
+  }
+
+  function hasSavedUserData(data) {
+    return Object.values(data).some((value) =>
+      Array.isArray(value) ? value.length > 0 : Object.keys(value || {}).length > 0
+    );
+  }
+
+  function setAuthStatus(message, kind = "") {
+    const status = document.getElementById("auth-status");
+    status.textContent = message;
+    status.dataset.state = kind;
+  }
+
+  function setAuthMessage(message, kind = "") {
+    const messageEl = document.getElementById("auth-message");
+    messageEl.textContent = message;
+    messageEl.dataset.state = kind;
+  }
+
+  async function saveUserDataToCloud() {
+    if (!activeUser || !supabaseClient) return;
+    const user = activeUser;
+    const userData = getUserData();
+    const cacheKey = `parasite_157_user_data_${user.id}`;
+
+    try {
+      localStorage.setItem(cacheKey, JSON.stringify(userData));
+    } catch (error) {
+      setAuthStatus("本機快取空間不足，雲端同步中", "warning");
+    }
+
+    cloudSaveQueue = cloudSaveQueue.catch(() => {}).then(async () => {
+      if (!activeUser || activeUser.id !== user.id) return;
+      const { error } = await supabaseClient.from(USER_DATA_TABLE).upsert({
+        user_id: user.id,
+        study_data: userData,
+        updated_at: new Date().toISOString(),
+      }, { onConflict: "user_id" });
+      if (error) throw error;
+      if (activeUser?.id === user.id) setAuthStatus(`已同步：${user.email}`, "success");
+    });
+
+    return cloudSaveQueue;
+  }
+
+  function scheduleCloudSave() {
+    clearTimeout(cloudSaveTimer);
+    cloudSaveTimer = setTimeout(() => {
+      saveUserDataToCloud().catch((error) => {
+        setAuthStatus(`同步失敗，已保留本機快取：${error.message}`, "error");
+      });
+    }, 700);
+  }
+
+  async function flushCloudSave() {
+    clearTimeout(cloudSaveTimer);
+    await saveUserDataToCloud();
   }
 
   const state = {
@@ -1377,7 +1481,204 @@
   });
 
   // ==================== BOOT ====================
-  initFlashcardControls();
-  updateGlobalCounts();
-  renderSingleReview();
+  function initializeApp() {
+    if (!appInitialized) {
+      initFlashcardControls();
+      appInitialized = true;
+    }
+    updateGlobalCounts();
+    renderSingleReview();
+  }
+
+  function showAuthGate(message = "", kind = "") {
+    document.querySelector(".app-shell").classList.add("hidden");
+    document.getElementById("auth-gate").classList.remove("hidden");
+    document.getElementById("auth-signout").classList.add("hidden");
+    if (message) setAuthMessage(message, kind);
+  }
+
+  function showAuthenticatedApp(user) {
+    activeUser = user;
+    document.getElementById("auth-gate").classList.add("hidden");
+    document.querySelector(".app-shell").classList.remove("hidden");
+    document.getElementById("auth-signout").classList.remove("hidden");
+    setAuthStatus(`已登入：${user.email}`, "success");
+    initializeApp();
+  }
+
+  async function activateUser(user) {
+    const { data: row, error } = await supabaseClient
+      .from(USER_DATA_TABLE)
+      .select("study_data")
+      .eq("user_id", user.id)
+      .maybeSingle();
+    if (error) throw error;
+
+    let userData = row?.study_data || null;
+    const cacheKey = `parasite_157_user_data_${user.id}`;
+    if (!userData) {
+      try {
+        const cached = localStorage.getItem(cacheKey);
+        userData = cached ? JSON.parse(cached) : null;
+      } catch {
+        userData = null;
+      }
+    }
+
+    if (!userData) {
+      const legacyData = getLegacyUserData();
+      const migrationHandled = localStorage.getItem(LEGACY_MIGRATION_KEY);
+      if (!migrationHandled && hasSavedUserData(legacyData)) {
+        const importLegacy = confirm("發現此瀏覽器原有的複習紀錄，要匯入目前登入的帳號嗎？");
+        if (importLegacy) userData = legacyData;
+        localStorage.setItem(LEGACY_MIGRATION_KEY, user.id);
+      }
+    }
+
+    applyUserData(userData || EMPTY_USER_DATA);
+    activeUser = user;
+    showAuthenticatedApp(user);
+    if (!row?.study_data) {
+      try {
+        await saveUserDataToCloud();
+      } catch (error) {
+        setAuthStatus(`雲端初始化失敗，已保留本機快取：${error.message}`, "error");
+      }
+    } else {
+      try {
+        localStorage.setItem(cacheKey, JSON.stringify(getUserData()));
+      } catch {
+        setAuthStatus(`已登入：${user.email}（本機快取空間不足）`, "warning");
+      }
+    }
+  }
+
+  function bindAuthControls() {
+    const form = document.getElementById("auth-form");
+    const emailInput = document.getElementById("auth-email");
+    const passwordInput = document.getElementById("auth-password");
+    const loginButton = document.getElementById("auth-login");
+    const signupButton = document.getElementById("auth-signup");
+    const setBusy = (busy) => {
+      loginButton.disabled = busy;
+      signupButton.disabled = busy;
+      document.getElementById("auth-reset").disabled = busy;
+    };
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      setBusy(true);
+      setAuthMessage("正在登入…");
+      try {
+        const { data, error } = await supabaseClient.auth.signInWithPassword({
+          email: emailInput.value.trim(),
+          password: passwordInput.value,
+        });
+        if (error) throw error;
+        await activateUser(data.user);
+      } catch (error) {
+        setAuthMessage(`登入失敗：${error.message}`, "error");
+      } finally {
+        setBusy(false);
+      }
+    });
+
+    signupButton.addEventListener("click", async () => {
+      if (!form.reportValidity()) return;
+      setBusy(true);
+      setAuthMessage("正在建立帳號…");
+      try {
+        const { data, error } = await supabaseClient.auth.signUp({
+          email: emailInput.value.trim(),
+          password: passwordInput.value,
+        });
+        if (error) throw error;
+        if (data.session && data.user) {
+          await activateUser(data.user);
+        } else {
+          setAuthMessage("註冊成功！請先開啟 Email 中的確認連結，再回來登入。", "success");
+        }
+      } catch (error) {
+        setAuthMessage(`建立帳號失敗：${error.message}`, "error");
+      } finally {
+        setBusy(false);
+      }
+    });
+
+    document.getElementById("auth-reset").addEventListener("click", async () => {
+      const email = emailInput.value.trim();
+      if (!email) {
+        setAuthMessage("請先輸入 Email，再按忘記密碼。", "error");
+        emailInput.focus();
+        return;
+      }
+      setBusy(true);
+      try {
+        const { error } = await supabaseClient.auth.resetPasswordForEmail(email, {
+          redirectTo: window.location.origin + window.location.pathname,
+        });
+        if (error) throw error;
+        setAuthMessage("如果這個 Email 已註冊，稍後會收到密碼重設信。", "success");
+      } catch (error) {
+        setAuthMessage(`無法寄送重設信：${error.message}`, "error");
+      } finally {
+        setBusy(false);
+      }
+    });
+
+    document.getElementById("auth-signout").addEventListener("click", async () => {
+      try {
+        await flushCloudSave();
+        const { error } = await supabaseClient.auth.signOut();
+        if (error) throw error;
+        activeUser = null;
+        applyUserData(EMPTY_USER_DATA);
+        showAuthGate("已登出。再次登入即可載入該帳號的紀錄。", "success");
+      } catch (error) {
+        setAuthStatus(`登出前同步失敗：${error.message}`, "error");
+      }
+    });
+
+    supabaseClient.auth.onAuthStateChange((event) => {
+      if (event === "SIGNED_OUT") {
+        activeUser = null;
+        applyUserData(EMPTY_USER_DATA);
+        showAuthGate("已登出。", "success");
+      }
+    });
+  }
+
+  async function boot() {
+    const config = window.PARASITE_SUPABASE_CONFIG;
+    const appShell = document.querySelector(".app-shell");
+    if (!config?.url || !config?.anonKey) {
+      document.getElementById("auth-gate").classList.add("hidden");
+      appShell.classList.remove("hidden");
+      document.getElementById("auth-signout").classList.add("hidden");
+      setAuthStatus("本機儲存 · 尚未設定雲端登入", "warning");
+      initializeApp();
+      return;
+    }
+
+    if (!window.supabase?.createClient) {
+      showAuthGate("無法載入 Supabase 登入服務，請確認網路連線後重新整理。", "error");
+      return;
+    }
+
+    try {
+      supabaseClient = window.supabase.createClient(config.url, config.anonKey);
+      bindAuthControls();
+      const { data, error } = await supabaseClient.auth.getSession();
+      if (error) throw error;
+      if (data.session?.user) {
+        await activateUser(data.session.user);
+      } else {
+        showAuthGate();
+      }
+    } catch (error) {
+      showAuthGate(`雲端初始化失敗：${error.message}`, "error");
+    }
+  }
+
+  boot();
 })();
