@@ -1685,6 +1685,7 @@
       if (data.session?.user) {
         await activateUser(data.session.user);
       } else {
+        setAuthStatus("雲端登入已就緒，請登入或建立帳號", "success");
         showAuthGate();
       }
     } catch (error) {
