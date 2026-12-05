@@ -77,6 +77,21 @@ html, body {
   font-size: 0.9rem;
 }
 
+.auth-panel .auth-setup-notice {
+  margin: 0 0 16px;
+  padding: 10px 12px;
+  border: 1px solid #e6ca82;
+  border-radius: 8px;
+  background: #fff8e6;
+  color: #765719;
+  font-size: 0.84rem;
+}
+
+.auth-setup-notice a {
+  color: var(--primary-dark);
+  font-weight: 700;
+}
+
 .auth-panel form > label {
   display: block;
   margin: 12px 0 5px;
@@ -108,6 +123,17 @@ html, body {
 
 .auth-actions .btn {
   flex: 1;
+}
+
+.auth-actions .btn:disabled,
+.auth-reset:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.auth-offline {
+  width: 100%;
+  margin-top: 12px;
 }
 
 .auth-reset {

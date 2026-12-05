@@ -1652,11 +1652,23 @@
     const config = window.PARASITE_SUPABASE_CONFIG;
     const appShell = document.querySelector(".app-shell");
     if (!config?.url || !config?.anonKey) {
-      document.getElementById("auth-gate").classList.add("hidden");
-      appShell.classList.remove("hidden");
+      showAuthGate("請完成 Supabase 設定後再註冊或登入。", "warning");
+      document.getElementById("auth-setup-notice").classList.remove("hidden");
+      document.getElementById("auth-email").disabled = true;
+      document.getElementById("auth-password").disabled = true;
+      document.getElementById("auth-login").disabled = true;
+      document.getElementById("auth-signup").disabled = true;
+      document.getElementById("auth-reset").disabled = true;
+      const offlineButton = document.getElementById("auth-offline");
+      offlineButton.classList.remove("hidden");
+      offlineButton.addEventListener("click", () => {
+        document.getElementById("auth-gate").classList.add("hidden");
+        appShell.classList.remove("hidden");
+        setAuthStatus("本機儲存 · 尚未設定雲端登入", "warning");
+        initializeApp();
+      });
       document.getElementById("auth-signout").classList.add("hidden");
       setAuthStatus("本機儲存 · 尚未設定雲端登入", "warning");
-      initializeApp();
       return;
     }
 

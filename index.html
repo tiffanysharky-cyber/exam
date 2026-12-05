@@ -12,6 +12,10 @@
       <span class="brand-icon auth-icon" aria-hidden="true">🔬</span>
       <h1 id="auth-title">登入以同步複習紀錄</h1>
       <p>使用同一個 Email 帳號，即可在不同裝置繼續複習。</p>
+      <p id="auth-setup-notice" class="auth-setup-notice hidden" role="status">
+        雲端登入尚未設定，現在還不能註冊或登入。請先完成
+        <a href="https://github.com/tiffanysharky-cyber/exam/blob/main/SUPABASE_SETUP.md" target="_blank" rel="noopener">Supabase 設定</a>。
+      </p>
       <form id="auth-form">
         <label for="auth-email">Email</label>
         <input id="auth-email" type="email" autocomplete="email" required />
@@ -24,6 +28,7 @@
         <button type="button" class="link-btn auth-reset" id="auth-reset">忘記密碼</button>
         <p id="auth-message" class="auth-message" role="status" aria-live="polite"></p>
       </form>
+      <button type="button" class="btn btn-secondary auth-offline hidden" id="auth-offline">先以本機模式使用</button>
     </section>
   </div>
 
@@ -456,6 +461,6 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="supabase-config.js"></script>
   <script src="data.js"></script>
-  <script src="app.js?v=cloud-sync-1"></script>
+  <script src="app.js?v=cloud-sync-2"></script>
 </body>
 </html>
