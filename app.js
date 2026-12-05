@@ -1494,6 +1494,10 @@
     document.querySelector(".app-shell").classList.add("hidden");
     document.getElementById("auth-gate").classList.remove("hidden");
     document.getElementById("auth-signout").classList.add("hidden");
+    const config = window.PARASITE_SUPABASE_CONFIG;
+    if (config?.url && config?.anonKey) {
+      setAuthStatus("雲端登入已就緒，請登入或建立帳號", "success");
+    }
     if (message) setAuthMessage(message, kind);
   }
 
