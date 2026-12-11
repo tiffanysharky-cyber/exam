@@ -2793,6 +2793,16 @@ window.PARASITE_DATA = [
         "path": "assets/atlas/intestinal_p12_c5.jpg",
         "label": "CDC圖譜 · 400X 脫蛋白膜卵",
         "source": "atlas"
+      },
+      {
+        "path": "assets/photos/Nematoda/Ascaris lumbricoides/Fertilized egg/20261130_061140938_iOS.jpg",
+        "label": "實驗室實拍 · Fertilized egg",
+        "source": "lab"
+      },
+      {
+        "path": "assets/photos/Nematoda/Ascaris lumbricoides/Fertilized egg/20261130_061145831_iOS.jpg",
+        "label": "實驗室實拍 · Fertilized egg",
+        "source": "lab"
       }
     ]
   },
@@ -2817,6 +2827,16 @@ window.PARASITE_DATA = [
         "path": "assets/atlas/intestinal_p12_c3.jpg",
         "label": "CDC圖譜 · 400X 未受精卵",
         "source": "atlas"
+      },
+      {
+        "path": "assets/photos/Nematoda/Ascaris lumbricoides/Unfertilized egg/20261130_061201394_iOS.jpg",
+        "label": "實驗室實拍 · Unfertilized egg",
+        "source": "lab"
+      },
+      {
+        "path": "assets/photos/Nematoda/Ascaris lumbricoides/Unfertilized egg/20261130_061209680_iOS.jpg",
+        "label": "實驗室實拍 · Unfertilized egg",
+        "source": "lab"
       }
     ]
   },
@@ -2865,6 +2885,16 @@ window.PARASITE_DATA = [
         "path": "assets/atlas/intestinal_p13_c2.jpg",
         "label": "CDC圖譜 · 400X 蟲卵",
         "source": "atlas"
+      },
+      {
+        "path": "assets/photos/Nematoda/Enterobius vermicularis/Egg/20261130_060951674_iOS.jpg",
+        "label": "實驗室實拍 · Egg",
+        "source": "lab"
+      },
+      {
+        "path": "assets/photos/Nematoda/Enterobius vermicularis/Egg/20261130_060959988_iOS.jpg",
+        "label": "實驗室實拍 · Egg",
+        "source": "lab"
       }
     ]
   },
@@ -2894,6 +2924,26 @@ window.PARASITE_DATA = [
         "path": "assets/sample/g191_2.jpg",
         "label": "標本實拍照片",
         "source": "specimen"
+      },
+      {
+        "path": "assets/photos/Nematoda/Enterobius vermicularis/Adult/20261130_063141629_iOS.jpg",
+        "label": "實驗室實拍 · Adult",
+        "source": "lab"
+      },
+      {
+        "path": "assets/photos/Nematoda/Enterobius vermicularis/Adult/20261130_063157591_iOS.jpg",
+        "label": "實驗室實拍 · Adult",
+        "source": "lab"
+      },
+      {
+        "path": "assets/photos/Nematoda/Enterobius vermicularis/Adult/20261130_063206406_iOS.jpg",
+        "label": "實驗室實拍 · Adult",
+        "source": "lab"
+      },
+      {
+        "path": "assets/photos/Nematoda/Enterobius vermicularis/Adult/20261130_063214935_iOS.jpg",
+        "label": "實驗室實拍 · Adult",
+        "source": "lab"
       }
     ]
   },
@@ -2966,6 +3016,16 @@ window.PARASITE_DATA = [
         "path": "assets/atlas/intestinal_p13_c1.jpg",
         "label": "CDC圖譜 · 400X 蟲卵",
         "source": "atlas"
+      },
+      {
+        "path": "assets/photos/Nematoda/Trichuris trichiura/Egg/20261130_060930413_iOS.jpg",
+        "label": "實驗室實拍 · Egg",
+        "source": "lab"
+      },
+      {
+        "path": "assets/photos/Nematoda/Trichuris trichiura/Egg/20261130_060934579_iOS.jpg",
+        "label": "實驗室實拍 · Egg",
+        "source": "lab"
       }
     ]
   },
@@ -2990,6 +3050,16 @@ window.PARASITE_DATA = [
         "path": "assets/sample/g199_1.jpg",
         "label": "標本實拍照片",
         "source": "specimen"
+      },
+      {
+        "path": "assets/photos/Nematoda/Trichuris trichiura/Adult/20261130_062513037_iOS.jpg",
+        "label": "實驗室實拍 · Adult",
+        "source": "lab"
+      },
+      {
+        "path": "assets/photos/Nematoda/Trichuris trichiura/Adult/20261130_062542117_iOS.jpg",
+        "label": "實驗室實拍 · Adult",
+        "source": "lab"
       }
     ]
   },
@@ -3038,6 +3108,21 @@ window.PARASITE_DATA = [
         "path": "assets/atlas/intestinal_p13_c3.jpg",
         "label": "CDC圖譜 · 400X 蟲卵",
         "source": "atlas"
+      },
+      {
+        "path": "assets/photos/Nematoda/Capillaria philippinensis/Egg/20261130_061250097_iOS.jpg",
+        "label": "實驗室實拍 · Egg",
+        "source": "lab"
+      },
+      {
+        "path": "assets/photos/Nematoda/Capillaria philippinensis/Egg/20261130_061258659_iOS.jpg",
+        "label": "實驗室實拍 · Egg",
+        "source": "lab"
+      },
+      {
+        "path": "assets/photos/Nematoda/Capillaria philippinensis/Egg/20261130_061301921_iOS.jpg",
+        "label": "實驗室實拍 · Egg",
+        "source": "lab"
       }
     ]
   },
@@ -3067,6 +3152,31 @@ window.PARASITE_DATA = [
         "path": "assets/sample/g206_2.jpg",
         "label": "標本實拍照片",
         "source": "specimen"
+      },
+      {
+        "path": "assets/photos/Nematoda/Ancylostoma duodenale/20261130_062310056_iOS.jpg",
+        "label": "實驗室實拍",
+        "source": "lab"
+      },
+      {
+        "path": "assets/photos/Nematoda/Ancylostoma duodenale/20261130_062351486_iOS.jpg",
+        "label": "實驗室實拍",
+        "source": "lab"
+      },
+      {
+        "path": "assets/photos/Nematoda/Ancylostoma duodenale/20261130_062400359_iOS.jpg",
+        "label": "實驗室實拍",
+        "source": "lab"
+      },
+      {
+        "path": "assets/photos/Nematoda/Ancylostoma duodenale/20261130_062409804_iOS.jpg",
+        "label": "實驗室實拍",
+        "source": "lab"
+      },
+      {
+        "path": "assets/photos/Nematoda/Ancylostoma duodenale/20261130_062427524_iOS.jpg",
+        "label": "實驗室實拍",
+        "source": "lab"
       }
     ]
   },
@@ -3091,6 +3201,26 @@ window.PARASITE_DATA = [
         "path": "assets/sample/g208_1.jpg",
         "label": "標本實拍照片",
         "source": "specimen"
+      },
+      {
+        "path": "assets/photos/Nematoda/Ancylostoma duodenale/20261130_062433107_iOS.jpg",
+        "label": "實驗室實拍",
+        "source": "lab"
+      },
+      {
+        "path": "assets/photos/Nematoda/Ancylostoma duodenale/20261130_063054721_iOS.jpg",
+        "label": "實驗室實拍",
+        "source": "lab"
+      },
+      {
+        "path": "assets/photos/Nematoda/Ancylostoma duodenale/20261130_063105998_iOS.jpg",
+        "label": "實驗室實拍",
+        "source": "lab"
+      },
+      {
+        "path": "assets/photos/Nematoda/Ancylostoma duodenale/20261130_063115388_iOS.jpg",
+        "label": "實驗室實拍",
+        "source": "lab"
       }
     ]
   },
@@ -3115,6 +3245,16 @@ window.PARASITE_DATA = [
         "path": "assets/sample/g210_1.jpg",
         "label": "標本實拍照片",
         "source": "specimen"
+      },
+      {
+        "path": "assets/photos/Nematoda/Necator americanus/20261130_061946273_iOS.jpg",
+        "label": "實驗室實拍",
+        "source": "lab"
+      },
+      {
+        "path": "assets/photos/Nematoda/Necator americanus/20261130_061948572_iOS.jpg",
+        "label": "實驗室實拍",
+        "source": "lab"
       }
     ]
   },
@@ -3163,6 +3303,11 @@ window.PARASITE_DATA = [
         "path": "assets/sample/g214_1.jpg",
         "label": "標本實拍照片",
         "source": "specimen"
+      },
+      {
+        "path": "assets/photos/Nematoda/Ancylostoma caninum/20261130_062604120_iOS.jpg",
+        "label": "實驗室實拍",
+        "source": "lab"
       }
     ]
   },
@@ -3235,6 +3380,16 @@ window.PARASITE_DATA = [
         "path": "assets/atlas/intestinal_p12_c2.jpg",
         "label": "CDC圖譜 · 400X 蟲卵",
         "source": "atlas"
+      },
+      {
+        "path": "assets/photos/Nematoda/Hook worm/Egg/20261130_062918393_iOS.jpg",
+        "label": "實驗室實拍 · Egg",
+        "source": "lab"
+      },
+      {
+        "path": "assets/photos/Nematoda/Hook worm/Egg/20261130_062928119_iOS.jpg",
+        "label": "實驗室實拍 · Egg",
+        "source": "lab"
       }
     ]
   },
@@ -3259,6 +3414,16 @@ window.PARASITE_DATA = [
         "path": "assets/atlas/intestinal_p12_c6.jpg",
         "label": "CDC圖譜 · 400X 蟲卵",
         "source": "atlas"
+      },
+      {
+        "path": "assets/photos/Nematoda/Trichostrongylus orientalis/Egg/20261130_061020952_iOS.jpg",
+        "label": "實驗室實拍 · Egg",
+        "source": "lab"
+      },
+      {
+        "path": "assets/photos/Nematoda/Trichostrongylus orientalis/Egg/20261130_061024686_iOS.jpg",
+        "label": "實驗室實拍 · Egg",
+        "source": "lab"
       }
     ]
   },
@@ -3293,6 +3458,21 @@ window.PARASITE_DATA = [
         "path": "assets/atlas/intestinal_p14_c6.jpg",
         "label": "CDC圖譜 · Unstain 桿狀幼蟲",
         "source": "atlas"
+      },
+      {
+        "path": "assets/photos/Nematoda/Strongyloides stercoralis/R form/20261130_062154211_iOS.jpg",
+        "label": "實驗室實拍 · R-form larva",
+        "source": "lab"
+      },
+      {
+        "path": "assets/photos/Nematoda/Strongyloides stercoralis/R form/20261130_062204483_iOS.jpg",
+        "label": "實驗室實拍 · R-form larva",
+        "source": "lab"
+      },
+      {
+        "path": "assets/photos/Nematoda/Strongyloides stercoralis/R form/20261130_062210951_iOS.jpg",
+        "label": "實驗室實拍 · R-form larva",
+        "source": "lab"
       }
     ]
   },
@@ -3317,6 +3497,21 @@ window.PARASITE_DATA = [
         "path": "assets/sample/g226_1.jpg",
         "label": "標本實拍照片",
         "source": "specimen"
+      },
+      {
+        "path": "assets/photos/Nematoda/Strongyloides stercoralis/20261130_061902874_iOS.jpg",
+        "label": "實驗室實拍照片",
+        "source": "lab"
+      },
+      {
+        "path": "assets/photos/Nematoda/Strongyloides stercoralis/20261130_061921381_iOS.jpg",
+        "label": "實驗室實拍照片",
+        "source": "lab"
+      },
+      {
+        "path": "assets/photos/Nematoda/Strongyloides stercoralis/20261130_061925735_iOS.jpg",
+        "label": "實驗室實拍照片",
+        "source": "lab"
       }
     ]
   },
@@ -3341,6 +3536,16 @@ window.PARASITE_DATA = [
         "path": "assets/atlas/blood_p09_c6.jpg",
         "label": "CDC圖譜 · Giemsa 微絲蟲",
         "source": "atlas"
+      },
+      {
+        "path": "assets/photos/Nematoda/Wuchereria bancrofti/20261130_063829859_iOS.jpg",
+        "label": "實驗室實拍照片",
+        "source": "lab"
+      },
+      {
+        "path": "assets/photos/Nematoda/Wuchereria bancrofti/20261130_063851934_iOS.jpg",
+        "label": "實驗室實拍照片",
+        "source": "lab"
       }
     ]
   },
@@ -3365,6 +3570,21 @@ window.PARASITE_DATA = [
         "path": "assets/atlas/blood_p09_c5.jpg",
         "label": "CDC圖譜 · Giemsa 微絲蟲",
         "source": "atlas"
+      },
+      {
+        "path": "assets/photos/Nematoda/Brugia malayi/20261130_062247582_iOS.jpg",
+        "label": "實驗室實拍照片",
+        "source": "lab"
+      },
+      {
+        "path": "assets/photos/Nematoda/Brugia malayi/20261130_062258114_iOS.jpg",
+        "label": "實驗室實拍照片",
+        "source": "lab"
+      },
+      {
+        "path": "assets/photos/Nematoda/Brugia malayi/20261130_062310056_iOS.jpg",
+        "label": "實驗室實拍照片",
+        "source": "lab"
       }
     ]
   },
@@ -3389,6 +3609,11 @@ window.PARASITE_DATA = [
         "path": "assets/sample/g232_1.jpg",
         "label": "標本實拍照片",
         "source": "specimen"
+      },
+      {
+        "path": "assets/photos/Nematoda/Onchocerca volvulus/20261130_062032629_iOS.jpg",
+        "label": "實驗室實拍照片",
+        "source": "lab"
       }
     ]
   },
@@ -3447,6 +3672,21 @@ window.PARASITE_DATA = [
         "path": "assets/atlas/intestinal_p16_c5.jpg",
         "label": "CDC圖譜 · 400X 犬蛔蟲卵",
         "source": "atlas"
+      },
+      {
+        "path": "assets/photos/Nematoda/Toxocara spp/Egg/20261130_062801278_iOS.jpg",
+        "label": "實驗室實拍 · Egg",
+        "source": "lab"
+      },
+      {
+        "path": "assets/photos/Nematoda/Toxocara spp/Egg/20261130_062835298_iOS.jpg",
+        "label": "實驗室實拍 · Egg",
+        "source": "lab"
+      },
+      {
+        "path": "assets/photos/Nematoda/Toxocara spp/Egg/20261130_062840623_iOS.jpg",
+        "label": "實驗室實拍 · Egg",
+        "source": "lab"
       }
     ]
   },
@@ -3495,6 +3735,11 @@ window.PARASITE_DATA = [
         "path": "assets/sample/g242_1.jpg",
         "label": "標本實拍照片",
         "source": "specimen"
+      },
+      {
+        "path": "assets/photos/Nematoda/Angiostrongylus cantonensis/20261130_062007554_iOS.jpg",
+        "label": "實驗室實拍照片",
+        "source": "lab"
       }
     ]
   },
@@ -3545,6 +3790,16 @@ window.PARASITE_DATA = [
         "path": "assets/sample/g246_1.jpg",
         "label": "標本實拍照片",
         "source": "specimen"
+      },
+      {
+        "path": "assets/photos/Nematoda/Trichinella spiralis/Larva/20261130_063255715_iOS.jpg",
+        "label": "實驗室實拍 · Larva",
+        "source": "lab"
+      },
+      {
+        "path": "assets/photos/Nematoda/Trichinella spiralis/Larva/20261130_063302810_iOS.jpg",
+        "label": "實驗室實拍 · Larva",
+        "source": "lab"
       }
     ]
   },

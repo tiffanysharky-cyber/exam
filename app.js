@@ -165,7 +165,11 @@
 
   function getPhotos(sp) {
     const custom = state.customPhotos[sp.id] || [];
-    return [...(sp.photos || []), ...custom];
+    const photos = sp.photos || [];
+    if (sp.category === "nematoda") {
+      return [...photos.filter((photo) => photo.source === "lab"), ...photos.filter((photo) => photo.source !== "lab"), ...custom];
+    }
+    return [...photos, ...custom];
   }
 
   function shuffleArray(arr) {
