@@ -1809,6 +1809,16 @@ window.PARASITE_DATA = [
     "quizNote": "節片寬扁，中央可見獨特的「玫瑰花結狀 / 盤繞子宮 (rosette-shaped uterus)」，生殖孔位於節片腹面中央。",
     "photos": [
       {
+        "path": "assets/photos/Cestoda/Diphyllobothrium latum/節片/20261116_074845366_iOS.jpg",
+        "label": "????? ? gravid segment",
+        "source": "lab"
+      },
+      {
+        "path": "assets/photos/Cestoda/Diphyllobothrium latum/節片/20261116_074838115_iOS.jpg",
+        "label": "????? ? gravid segment",
+        "source": "lab"
+      },
+      {
         "path": "assets/sample/g094_1.jpg",
         "label": "標本實拍照片",
         "source": "specimen"
@@ -1837,6 +1847,16 @@ window.PARASITE_DATA = [
     "features": "寬卵圓形黃棕色平滑殼，前端具清楚「卵蓋 (operculum)」，對側尾端常有小結節突起，內為未分化細胞群。",
     "quizNote": "寬卵圓形黃棕色平滑殼，前端具清楚「卵蓋 (operculum)」，對側尾端常有小結節突起，內為未分化細胞群。",
     "photos": [
+      {
+        "path": "assets/photos/Cestoda/Diphyllobothrium latum/Egg/20261116_070310220_iOS.jpg",
+        "label": "????? ? Egg",
+        "source": "lab"
+      },
+      {
+        "path": "assets/photos/Cestoda/Diphyllobothrium latum/Egg/20261116_070305412_iOS.jpg",
+        "label": "????? ? Egg",
+        "source": "lab"
+      },
       {
         "path": "assets/atlas/intestinal_p16_c4.jpg",
         "label": "CDC圖譜 · 400X 蟲卵",
@@ -1888,6 +1908,16 @@ window.PARASITE_DATA = [
     "quizNote": "同屬裂頭絛蟲 (Spirometra mansonoides / S. mansoni)，子宮呈螺旋狀盤繞而非玫瑰花結，生殖孔與子宮孔分開位於腹面中央。",
     "photos": [
       {
+        "path": "assets/photos/Cestoda/Sparganum mansoni/節片/20261116_074602931_iOS.jpg",
+        "label": "????? ? mature segment",
+        "source": "lab"
+      },
+      {
+        "path": "assets/photos/Cestoda/Sparganum mansoni/節片/20261116_074558392_iOS.jpg",
+        "label": "????? ? mature segment",
+        "source": "lab"
+      },
+      {
         "path": "assets/sample/g101_1.jpg",
         "label": "標本實拍照片",
         "source": "specimen"
@@ -1913,6 +1943,16 @@ window.PARASITE_DATA = [
     "features": "窄長橢圓形、兩端較尖且略呈「不對稱」，淺黃棕色，具卵蓋（部分玻片卵蓋可能脫落），比 D. latum 狹長。",
     "quizNote": "窄長橢圓形、兩端較尖且略呈「不對稱」，淺黃棕色，具卵蓋（部分玻片卵蓋可能脫落），比 D. latum 狹長。",
     "photos": [
+      {
+        "path": "assets/photos/Cestoda/Sparganum mansoni/Egg/20261116_070111109_iOS.jpg",
+        "label": "????? ? Egg",
+        "source": "lab"
+      },
+      {
+        "path": "assets/photos/Cestoda/Sparganum mansoni/Egg/20261116_070103896_iOS.jpg",
+        "label": "????? ? Egg",
+        "source": "lab"
+      },
       {
         "path": "assets/atlas/intestinal_p16_c3.jpg",
         "label": "CDC圖譜 · 400X 蟲卵",
@@ -1966,6 +2006,16 @@ window.PARASITE_DATA = [
     "quizNote": "頭節兩側有縱向「吸溝 (sucking grooves / bothria)」，體節中央常呈一條連續白線狀盤繞子宮。",
     "photos": [
       {
+        "path": "assets/photos/Cestoda/Sparganum mansoni/頭節/20261116_074513812_iOS.jpg",
+        "label": "????? ? scolex",
+        "source": "lab"
+      },
+      {
+        "path": "assets/photos/Cestoda/Sparganum mansoni/頭節/20261116_074501555_iOS.jpg",
+        "label": "????? ? scolex",
+        "source": "lab"
+      },
+      {
         "path": "assets/sample/g109_1.jpg",
         "label": "標本實拍照片",
         "source": "specimen"
@@ -1989,6 +2039,21 @@ window.PARASITE_DATA = [
     "features": "球形頭節具 4 個圓形吸盤，頂端有「頂突 (rostellum)」並生有「兩圈小鉤 (double row of hooks)」（故稱有鉤絛蟲）。",
     "quizNote": "球形頭節具 4 個圓形吸盤，頂端有「頂突 (rostellum)」並生有「兩圈小鉤 (double row of hooks)」（故稱有鉤絛蟲）。",
     "photos": [
+      {
+        "path": "assets/photos/Cestoda/Taenia solium/頭節/20261116_073959481_iOS.jpg",
+        "label": "????? ? scolex",
+        "source": "lab"
+      },
+      {
+        "path": "assets/photos/Cestoda/Taenia solium/頭節/20261116_073952283_iOS.jpg",
+        "label": "????? ? scolex",
+        "source": "lab"
+      },
+      {
+        "path": "assets/photos/Cestoda/Taenia solium/頭節/20261116_073933662_iOS.jpg",
+        "label": "????? ? scolex",
+        "source": "lab"
+      },
       {
         "path": "assets/sample/g111_1.jpg",
         "label": "標本實拍照片",
@@ -2014,6 +2079,16 @@ window.PARASITE_DATA = [
     "quizNote": "圓球形深棕色極厚胚膜，具顯著「放射狀條紋（車輪紋 / 菊花狀）」，內含六鉤幼蟲（鏡下與牛肉絛蟲卵無法區分）。",
     "photos": [
       {
+        "path": "assets/photos/Cestoda/Taenia solium/Egg/20261116_070520294_iOS.jpg",
+        "label": "????? ? Egg",
+        "source": "lab"
+      },
+      {
+        "path": "assets/photos/Cestoda/Taenia solium/Egg/20261116_070514390_iOS.jpg",
+        "label": "????? ? Egg",
+        "source": "lab"
+      },
+      {
         "path": "assets/atlas/intestinal_p16_c6.jpg",
         "label": "CDC圖譜 · 400X Taenia spp. 蟲卵",
         "source": "atlas"
@@ -2037,6 +2112,16 @@ window.PARASITE_DATA = [
     "features": "半透明白色囊泡（罐內如小珍珠），囊液中懸浮一個白色不透明米粒狀「內翻頭節 (invaginated scolex)」。",
     "quizNote": "半透明白色囊泡（罐內如小珍珠），囊液中懸浮一個白色不透明米粒狀「內翻頭節 (invaginated scolex)」。",
     "photos": [
+      {
+        "path": "assets/photos/Cestoda/Taenia solium/Cysticercus/20261116_073758948_iOS.jpg",
+        "label": "????? ? Cysticercus",
+        "source": "lab"
+      },
+      {
+        "path": "assets/photos/Cestoda/Taenia solium/Cysticercus/20261116_073744382_iOS.jpg",
+        "label": "????? ? Cysticercus",
+        "source": "lab"
+      },
       {
         "path": "assets/sample/g115_1.jpg",
         "label": "標本實拍照片",
@@ -2110,6 +2195,26 @@ window.PARASITE_DATA = [
     "features": "受孕節片極長大於寬，顏色較深黑、子宮每側分支極多達「15–30 條（≥15 條）」，無頭鉤（無鉤絛蟲）。",
     "quizNote": "受孕節片極長大於寬，顏色較深黑、子宮每側分支極多達「15–30 條（≥15 條）」，無頭鉤（無鉤絛蟲）。",
     "photos": [
+      {
+        "path": "assets/photos/Cestoda/Taenia saginata/20261116_073922456_iOS.jpg",
+        "label": "????? ? gravid proglottid",
+        "source": "lab"
+      },
+      {
+        "path": "assets/photos/Cestoda/Taenia saginata/20261116_073914807_iOS.jpg",
+        "label": "????? ? gravid proglottid",
+        "source": "lab"
+      },
+      {
+        "path": "assets/photos/Cestoda/Taenia saginata/20261116_073908483_iOS.jpg",
+        "label": "????? ? gravid proglottid",
+        "source": "lab"
+      },
+      {
+        "path": "assets/photos/Cestoda/Taenia saginata/20261116_073826939_iOS.jpg",
+        "label": "????? ? gravid proglottid",
+        "source": "lab"
+      },
       {
         "path": "assets/sample/g121_1.jpg",
         "label": "標本實拍照片",
@@ -2207,6 +2312,16 @@ window.PARASITE_DATA = [
     "quizNote": "具 4 個杯狀吸盤，以及可伸縮的頂突並生有「單圈小鉤 (single row of 20–30 hooklets)」。",
     "photos": [
       {
+        "path": "assets/photos/Cestoda/Hymenolepis nana/頭節/20261116_074336192_iOS.jpg",
+        "label": "????? ? scolex",
+        "source": "lab"
+      },
+      {
+        "path": "assets/photos/Cestoda/Hymenolepis nana/頭節/20261116_074328548_iOS.jpg",
+        "label": "????? ? scolex",
+        "source": "lab"
+      },
+      {
         "path": "assets/sample/g130_1.jpg",
         "label": "標本實拍照片",
         "source": "specimen"
@@ -2230,6 +2345,21 @@ window.PARASITE_DATA = [
     "features": "小型矩形節片，生殖孔全部位於「同一側緣」，節片內有 3 顆排成一橫列的圓形睪丸，常見深色橫向輸精管/貯精囊。",
     "quizNote": "小型矩形節片，生殖孔全部位於「同一側緣」，節片內有 3 顆排成一橫列的圓形睪丸，常見深色橫向輸精管/貯精囊。",
     "photos": [
+      {
+        "path": "assets/photos/Cestoda/Hymenolepis nana/節片/20261116_074435489_iOS.jpg",
+        "label": "????? ? mature segment",
+        "source": "lab"
+      },
+      {
+        "path": "assets/photos/Cestoda/Hymenolepis nana/節片/20261116_074426919_iOS.jpg",
+        "label": "????? ? mature segment",
+        "source": "lab"
+      },
+      {
+        "path": "assets/photos/Cestoda/Hymenolepis nana/節片/20261116_074417535_iOS.jpg",
+        "label": "????? ? mature segment",
+        "source": "lab"
+      },
       {
         "path": "assets/sample/g132_1.jpg",
         "label": "標本實拍照片",
@@ -2255,6 +2385,11 @@ window.PARASITE_DATA = [
     "quizNote": "無色透明雙層膜（荷包蛋狀），中央六鉤幼蟲具 3 對小鉤，內膜兩極各有突起並伸出 4–8 條「極絲 (polar filaments)」。",
     "photos": [
       {
+        "path": "assets/photos/Cestoda/Hymenolepis nana/Egg/20261116_070444649_iOS.jpg",
+        "label": "????? ? Egg",
+        "source": "lab"
+      },
+      {
         "path": "assets/atlas/intestinal_p16_c1.jpg",
         "label": "CDC圖譜 · 400X 蟲卵",
         "source": "atlas"
@@ -2278,6 +2413,11 @@ window.PARASITE_DATA = [
     "features": "無色透明雙層膜（荷包蛋狀），中央六鉤幼蟲具 3 對小鉤，內膜兩極各有突起並伸出 4–8 條「極絲 (polar filaments)」。",
     "quizNote": "無色透明雙層膜（荷包蛋狀），中央六鉤幼蟲具 3 對小鉤，內膜兩極各有突起並伸出 4–8 條「極絲 (polar filaments)」。",
     "photos": [
+      {
+        "path": "assets/photos/Cestoda/Hymenolepis nana/Egg/20261116_070449856_iOS.jpg",
+        "label": "????? ? Egg",
+        "source": "lab"
+      },
       {
         "path": "assets/atlas/intestinal_p16_c1.jpg",
         "label": "CDC圖譜 · 400X 蟲卵",
@@ -2327,6 +2467,16 @@ window.PARASITE_DATA = [
     "quizNote": "蟲體明顯大於 H. nana，節片寬遠大於長且睪丸 3 枚呈一線（2 枚在一側、1 枚在另一側），頭節無鉤。",
     "photos": [
       {
+        "path": "assets/photos/Cestoda/Hymenolepis diminuta/Adult/20261116_074202016_iOS.jpg",
+        "label": "????? ? Adult",
+        "source": "lab"
+      },
+      {
+        "path": "assets/photos/Cestoda/Hymenolepis diminuta/Adult/20261116_074153480_iOS.jpg",
+        "label": "????? ? Adult",
+        "source": "lab"
+      },
+      {
         "path": "assets/sample/g142_1.jpg",
         "label": "標本實拍照片",
         "source": "specimen"
@@ -2350,6 +2500,11 @@ window.PARASITE_DATA = [
     "features": "圓球形黃棕色較厚外殼，中央為六鉤幼蟲，內外膜空間寬大但兩極「完全沒有極絲 (no polar filaments)」。",
     "quizNote": "圓球形黃棕色較厚外殼，中央為六鉤幼蟲，內外膜空間寬大但兩極「完全沒有極絲 (no polar filaments)」。",
     "photos": [
+      {
+        "path": "assets/photos/Cestoda/Hymenolepis diminuta/Egg/20261116_070331004_iOS.jpg",
+        "label": "????? ? Egg",
+        "source": "lab"
+      },
       {
         "path": "assets/atlas/intestinal_p16_c2.jpg",
         "label": "CDC圖譜 · 400X 蟲卵",
@@ -2399,6 +2554,11 @@ window.PARASITE_DATA = [
     "quizNote": "圓球形黃棕色較厚外殼，中央為六鉤幼蟲，內外膜空間寬大但兩極「完全沒有極絲 (no polar filaments)」。",
     "photos": [
       {
+        "path": "assets/photos/Cestoda/Hymenolepis diminuta/Egg/20261116_070338943_iOS.jpg",
+        "label": "????? ? Egg",
+        "source": "lab"
+      },
+      {
         "path": "assets/atlas/intestinal_p16_c2.jpg",
         "label": "CDC圖譜 · 400X 蟲卵",
         "source": "atlas"
@@ -2423,6 +2583,16 @@ window.PARASITE_DATA = [
     "quizNote": "寄生於犬科小腸之極迷你絛蟲！頭節具雙圈鉤，全蟲僅有「未成熟、成熟、受孕」各約 1 節（共 3–4 節），受孕節片佔體長一半。",
     "photos": [
       {
+        "path": "assets/photos/Cestoda/Echinococcus granulosus/Adult/20261116_073545130_iOS.jpg",
+        "label": "????? ? Adult",
+        "source": "lab"
+      },
+      {
+        "path": "assets/photos/Cestoda/Echinococcus granulosus/Adult/20261116_073534429_iOS.jpg",
+        "label": "????? ? Adult",
+        "source": "lab"
+      },
+      {
         "path": "assets/sample/g151_1.jpg",
         "label": "標本實拍照片",
         "source": "specimen"
@@ -2446,6 +2616,11 @@ window.PARASITE_DATA = [
     "features": "棘球砂 (hydatid sand) 為包蟲囊液底部的游離生發層與大量內翻/外翻「原頭節 (protoscoleces)」及遊離小鉤（鏡下可見清楚鉤圈與石灰小體）。",
     "quizNote": "棘球砂 (hydatid sand) 為包蟲囊液底部的游離生發層與大量內翻/外翻「原頭節 (protoscoleces)」及遊離小鉤（鏡下可見清楚鉤圈與石灰小體）。",
     "photos": [
+      {
+        "path": "assets/photos/Cestoda/Echinococcus granulosus/Hydatid sand/20261116_073604639_iOS.jpg",
+        "label": "????? ? Hydatid sand",
+        "source": "lab"
+      },
       {
         "path": "assets/sample/g153_1.jpg",
         "label": "標本實拍照片",
@@ -2569,6 +2744,16 @@ window.PARASITE_DATA = [
     "quizNote": "多房泡狀包囊無明顯厚纖維外包膜、呈肺泡狀浸潤生長，內部可見內凹之原頭節 (protoscolex) 與雙圈鉤。",
     "photos": [
       {
+        "path": "assets/photos/Cestoda/Echinococcus multilocularis/20261116_073521059_iOS.jpg",
+        "label": "????? ? Hydatid sand",
+        "source": "lab"
+      },
+      {
+        "path": "assets/photos/Cestoda/Echinococcus multilocularis/20261116_073513766_iOS.jpg",
+        "label": "????? ? Hydatid sand",
+        "source": "lab"
+      },
+      {
         "path": "assets/sample/g163_1.jpg",
         "label": "標本實拍照片",
         "source": "specimen"
@@ -2592,6 +2777,21 @@ window.PARASITE_DATA = [
     "features": "菱形頭節具 4 個橢圓吸盤，可伸縮的頂突上生有「3–7 排玫瑰刺狀小鉤」（外觀極像草莓/鼻頭粉刺）。",
     "quizNote": "菱形頭節具 4 個橢圓吸盤，可伸縮的頂突上生有「3–7 排玫瑰刺狀小鉤」（外觀極像草莓/鼻頭粉刺）。",
     "photos": [
+      {
+        "path": "assets/photos/Cestoda/Dipylidium caninum/節片/20261116_074713437_iOS.jpg",
+        "label": "????? ? scolex",
+        "source": "lab"
+      },
+      {
+        "path": "assets/photos/Cestoda/Dipylidium caninum/節片/20261116_074648519_iOS.jpg",
+        "label": "????? ? scolex",
+        "source": "lab"
+      },
+      {
+        "path": "assets/photos/Cestoda/Dipylidium caninum/節片/20261116_074641516_iOS.jpg",
+        "label": "????? ? scolex",
+        "source": "lab"
+      },
       {
         "path": "assets/sample/g165_1.jpg",
         "label": "標本實拍照片",
@@ -2640,6 +2840,26 @@ window.PARASITE_DATA = [
     "features": "5–30 顆六鉤幼蟲蟲卵共同被包裹在一個透明卵膜囊內，成團狀排列「極像一串葡萄」。",
     "quizNote": "5–30 顆六鉤幼蟲蟲卵共同被包裹在一個透明卵膜囊內，成團狀排列「極像一串葡萄」。",
     "photos": [
+      {
+        "path": "assets/photos/Cestoda/Dipylidium caninum/節片/20261116_074657205_iOS.jpg",
+        "label": "????? ? Egg packet",
+        "source": "lab"
+      },
+      {
+        "path": "assets/photos/Cestoda/Dipylidium caninum/節片/20261116_074632234_iOS.jpg",
+        "label": "????? ? Egg packet",
+        "source": "lab"
+      },
+      {
+        "path": "assets/photos/Cestoda/Dipylidium caninum/Egg/20261116_070214567_iOS.jpg",
+        "label": "????? ? Egg packet",
+        "source": "lab"
+      },
+      {
+        "path": "assets/photos/Cestoda/Dipylidium caninum/Egg/20261116_070203954_iOS.jpg",
+        "label": "????? ? Egg packet",
+        "source": "lab"
+      },
       {
         "path": "assets/sample/g169_1.jpg",
         "label": "標本實拍照片",

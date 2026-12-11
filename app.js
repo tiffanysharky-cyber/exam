@@ -166,7 +166,7 @@
   function getPhotos(sp) {
     const custom = state.customPhotos[sp.id] || [];
     const photos = sp.photos || [];
-    if (sp.category === "nematoda") {
+    if (sp.category === "nematoda" || sp.category === "cestoda") {
       return [...photos.filter((photo) => photo.source === "lab"), ...photos.filter((photo) => photo.source !== "lab"), ...custom];
     }
     return [...photos, ...custom];
